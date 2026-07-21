@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SpearShield.App.MainWindow"
+        Title="SpearShield"
+        Width="1280"
+        Height="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#1e1e1e">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="20">
+        <TextBlock Text="SpearShield" 
+                   FontSize="48" 
+                   Foreground="#ffffff" 
+                   FontWeight="Bold" 
+                   HorizontalAlignment="Center" />
+        <TextBlock Text="Status: Ready" 
+                   FontSize="18" 
+                   Foreground="#cccccc" 
+                   HorizontalAlignment="Center" />
+        <TextBlock Text="Version: 0.1.0" 
+                   FontSize="14" 
+                   Foreground="#999999" 
+                   HorizontalAlignment="Center" />
+    </StackPanel>
+</Window>
