@@ -1,0 +1,41 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SpearShield.App.MainWindow"
+        Title="SpearShield"
+        Width="1280"
+        Height="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#1e1e1e">
+    <Grid RowDefinitions="*,30" ColumnDefinitions="200,*,200">
+        <!-- Left Sidebar: Navigation -->
+        <Border Grid.Row="0" Grid.Column="0" Background="#2d2d2d" BorderBrush="#3d3d3d" BorderThickness="0,0,1,0">
+            <StackPanel Orientation="Vertical" Spacing="4" Padding="8">
+                <TextBlock Text="Navigation" FontSize="14" FontWeight="Bold" Foreground="#ffffff" Margin="0,0,0,12" />
+                <Button Name="HomeButton" Content="🏠 Home" Padding="8,12" Background="#3d3d3d" Foreground="#ffffff" HorizontalContentAlignment="Left" FontSize="12" Click="OnNavigationButtonClick" />
+                <Button Name="RecentButton" Content="📁 Recent Projects" Padding="8,12" Background="#3d3d3d" Foreground="#ffffff" HorizontalContentAlignment="Left" FontSize="12" Click="OnNavigationButtonClick" />
+                <Button Name="SettingsButton" Content="⚙️ Settings" Padding="8,12" Background="#3d3d3d" Foreground="#ffffff" HorizontalContentAlignment="Left" FontSize="12" Click="OnNavigationButtonClick" />
+            </StackPanel>
+        </Border>
+
+        <!-- Center: Page Content -->
+        <ContentControl Name="PageContainer" Grid.Row="0" Grid.Column="1" Background="#1e1e1e" />
+
+        <!-- Right Sidebar: Log Viewer -->
+        <Border Grid.Row="0" Grid.Column="2" Background="#1e1e1e" BorderBrush="#3d3d3d" BorderThickness="1,0,0,0">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#2d2d2d" Padding="8" Spacing="8">
+                    <TextBlock Text="Logs" FontSize="12" Foreground="#ffffff" VerticalAlignment="Center" />
+                    <Button Name="ClearLogsButton" Content="Clear" FontSize="11" Padding="8,4" Background="#3d3d3d" Click="OnClearLogsClick" />
+                </StackPanel>
+                <ListBox Name="LogListBox" Grid.Row="1" Background="#1e1e1e" Foreground="#cccccc" FontSize="11" Padding="4" />
+                <TextBlock Name="LogCountBlock" Grid.Row="2" Text="Log entries: 0" FontSize="10" Foreground="#999999" Padding="8" Background="#2d2d2d" />
+            </Grid>
+        </Border>
+
+        <!-- Bottom: Status Bar -->
+        <Grid Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Background="#2d2d2d" ColumnDefinitions="*,Auto">
+            <TextBlock Text="Ready" Foreground="#cccccc" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12" />
+            <TextBlock Grid.Column="1" Text="v0.1.0" Foreground="#999999" VerticalAlignment="Center" Margin="0,0,8,0" FontSize="11" />
+        </Grid>
+    </Grid>
+</Window>

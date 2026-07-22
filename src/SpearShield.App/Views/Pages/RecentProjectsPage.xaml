@@ -1,0 +1,9 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SpearShield.App.Views.Pages.RecentProjectsPage"
+             Background="#1e1e1e">
+    <StackPanel Orientation="Vertical" Spacing="16" Padding="24">
+        <TextBlock Text="Recent Projects" FontSize="24" FontWeight="Bold" Foreground="#ffffff" Margin="0,0,0,16" />
+        <TextBlock Text="No recent projects yet." FontSize="14" Foreground="#999999" />
+    </StackPanel>
+</UserControl>

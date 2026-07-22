@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SpearShield.App.Views.Pages.HomePage"
+             Background="#1e1e1e">
+    <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+        <TextBlock Text="Welcome to SpearShield" FontSize="32" FontWeight="Bold" Foreground="#ffffff" TextAlignment="Center" />
+        <TextBlock Text="Anonymize Minecraft gameplay by replacing player nametags." FontSize="16" Foreground="#cccccc" TextAlignment="Center" />
+        <Button Name="SelectFileButton" Content="Select Video File" Width="200" Height="40" FontSize="14" HorizontalAlignment="Center" Click="OnSelectFileClick" />
+        <TextBlock Name="FileDisplayBlock" Text="No file selected" FontSize="12" Foreground="#999999" TextAlignment="Center" />
+    </StackPanel>
+</UserControl>
