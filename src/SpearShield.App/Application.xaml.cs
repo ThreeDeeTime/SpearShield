@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using SpearShield.App.Services;
 using SpearShield.App.ViewModels;
+using SpearShield.App.Views.Pages;
 using SpearShield.Common;
 
 namespace SpearShield.App;
@@ -70,6 +71,7 @@ public partial class Application : Avalonia.Application
         services.AddSingleton<IApplicationVersion, ApplicationVersion>();
         services.AddSingleton<IApplicationStateService, ApplicationStateService>();
         services.AddSingleton<IVideoFileService, VideoFileService>();
+        services.AddSingleton<IVideoMetadataService, FFmpegVideoMetadataService>();
         services.AddSingleton<ILogViewerService, LogViewerService>();
         services.AddSingleton<IThemeService, ThemeService>();
         services.Configure<ApplicationSettings>(configuration.GetSection("Application"));
@@ -81,6 +83,11 @@ public partial class Application : Avalonia.Application
         services.AddTransient<RecentProjectsPageViewModel>();
         services.AddTransient<LogViewerViewModel>();
         services.AddTransient<NavigationSidebarViewModel>();
+
+        // Views
+        services.AddTransient<HomePage>();
+        services.AddTransient<SettingsPage>();
+        services.AddTransient<RecentProjectsPage>();
 
         // UI
         services.AddSingleton<MainWindow>();

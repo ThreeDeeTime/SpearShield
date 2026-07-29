@@ -1,14 +1,10 @@
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using SpearShield.App.Services;
-using SpearShield.App.ViewModels;
-using SpearShield.Core.Models;
 using Xunit;
 
 namespace SpearShield.Tests;
 
 /// <summary>
-/// Tests for application services and view models.
+/// Tests for application services.
 /// </summary>
 public sealed class ApplicationServicesTests
 {

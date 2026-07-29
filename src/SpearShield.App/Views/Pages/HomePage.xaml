@@ -2,10 +2,73 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="SpearShield.App.Views.Pages.HomePage"
              Background="#1e1e1e">
-    <StackPanel Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
-        <TextBlock Text="Welcome to SpearShield" FontSize="32" FontWeight="Bold" Foreground="#ffffff" TextAlignment="Center" />
-        <TextBlock Text="Anonymize Minecraft gameplay by replacing player nametags." FontSize="16" Foreground="#cccccc" TextAlignment="Center" />
-        <Button Name="SelectFileButton" Content="Select Video File" Width="200" Height="40" FontSize="14" HorizontalAlignment="Center" Click="OnSelectFileClick" />
-        <TextBlock Name="FileDisplayBlock" Text="No file selected" FontSize="12" Foreground="#999999" TextAlignment="Center" />
-    </StackPanel>
+    <ScrollViewer>
+        <StackPanel Orientation="Vertical" Spacing="20" Padding="24">
+            <!-- Title Section -->
+            <StackPanel Orientation="Vertical" Spacing="8">
+                <TextBlock Text="Welcome to SpearShield" FontSize="32" FontWeight="Bold" Foreground="#ffffff" />
+                <TextBlock Text="Anonymize Minecraft gameplay by replacing player nametags." FontSize="16" Foreground="#cccccc" />
+            </StackPanel>
+
+            <!-- File Selection Section -->
+            <StackPanel Orientation="Vertical" Spacing="12" Padding="16" Background="#2d2d2d" CornerRadius="4">
+                <TextBlock Text="Select Video" FontSize="14" FontWeight="Bold" Foreground="#ffffff" />
+                <Button Name="SelectFileButton" Content="Open Video File" Height="40" FontSize="14" Click="OnSelectFileClick" />
+                <TextBlock Name="FileDisplayBlock" Text="No file selected" FontSize="12" Foreground="#999999" />
+            </StackPanel>
+
+            <!-- Metadata Section -->
+            <StackPanel Name="MetadataPanel" Orientation="Vertical" Spacing="12" Padding="16" Background="#2d2d2d" CornerRadius="4" IsVisible="False">
+                <StackPanel Orientation="Horizontal" Spacing="16" VerticalAlignment="Top">
+                    <StackPanel Orientation="Vertical" Spacing="8" Width="400">
+                        <TextBlock Text="Video Information" FontSize="14" FontWeight="Bold" Foreground="#ffffff" />
+                        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="200,*" Spacing="8">
+                            <!-- Filename -->
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Filename:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="FilenameValue" Grid.Row="0" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" TextWrapping="Wrap" />
+
+                            <!-- Resolution -->
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Resolution:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="ResolutionValue" Grid.Row="1" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" />
+
+                            <!-- Width x Height -->
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Width x Height:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="DimensionsValue" Grid.Row="2" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" />
+
+                            <!-- FPS -->
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="FPS:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="FpsValue" Grid.Row="3" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" />
+
+                            <!-- Duration -->
+                            <TextBlock Grid.Row="4" Grid.Column="0" Text="Duration:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="DurationValue" Grid.Row="4" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" />
+
+                            <!-- Codec -->
+                            <TextBlock Grid.Row="5" Grid.Column="0" Text="Video Codec:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="CodecValue" Grid.Row="5" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" />
+
+                            <!-- File Size -->
+                            <TextBlock Grid.Row="6" Grid.Column="0" Text="File Size:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="FileSizeValue" Grid.Row="6" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" />
+
+                            <!-- Streams -->
+                            <TextBlock Grid.Row="7" Grid.Column="0" Text="Streams:" Foreground="#cccccc" FontSize="12" />
+                            <TextBlock Name="StreamsValue" Grid.Row="7" Grid.Column="1" Text="-" Foreground="#ffffff" FontSize="12" />
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Unload Button -->
+                <Button Name="UnloadButton" Content="Unload Video" Height="32" FontSize="12" Click="OnUnloadClick" />
+            </StackPanel>
+
+            <!-- Status Message -->
+            <TextBlock Name="StatusBlock" Text="Ready to select a video" FontSize="12" Foreground="#999999" IsVisible="True" />
+
+            <!-- Loading Indicator -->
+            <StackPanel Name="LoadingPanel" Orientation="Horizontal" Spacing="8" IsVisible="False" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="Loading metadata..." Foreground="#cccccc" FontSize="12" VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>
